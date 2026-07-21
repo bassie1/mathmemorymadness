@@ -1,6 +1,6 @@
 ﻿namespace MathMadnessApp
 {
-    partial class Form2
+    partial class frmMathMadness
     {
         /// <summary>
         /// Required designer variable.
@@ -56,6 +56,8 @@
             btnStart = new Button();
             lblPlayer1 = new Label();
             lblPlayer2 = new Label();
+            lblPlayer1Points = new Label();
+            lblPlayer2Points = new Label();
             tblMain.SuspendLayout();
             tblAnswers.SuspendLayout();
             tblQuestions.SuspendLayout();
@@ -355,21 +357,25 @@
             // 
             // tblToolbar
             // 
-            tblToolbar.ColumnCount = 4;
+            tblToolbar.ColumnCount = 6;
             tblMain.SetColumnSpan(tblToolbar, 2);
             tblToolbar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
             tblToolbar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-            tblToolbar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-            tblToolbar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            tblToolbar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 12.5F));
+            tblToolbar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 12.5F));
+            tblToolbar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 12.5F));
+            tblToolbar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 12.5F));
             tblToolbar.Controls.Add(btnNewTurn, 1, 0);
             tblToolbar.Controls.Add(btnStart, 0, 0);
             tblToolbar.Controls.Add(lblPlayer1, 2, 0);
-            tblToolbar.Controls.Add(lblPlayer2, 3, 0);
+            tblToolbar.Controls.Add(lblPlayer2, 4, 0);
+            tblToolbar.Controls.Add(lblPlayer1Points, 3, 0);
+            tblToolbar.Controls.Add(lblPlayer2Points, 5, 0);
             tblToolbar.Dock = DockStyle.Fill;
             tblToolbar.Location = new Point(4, 4);
             tblToolbar.Name = "tblToolbar";
             tblToolbar.RowCount = 1;
-            tblToolbar.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tblToolbar.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tblToolbar.Size = new Size(896, 118);
             tblToolbar.TabIndex = 3;
             // 
@@ -395,38 +401,61 @@
             // 
             // lblPlayer1
             // 
-            lblPlayer1.Anchor = AnchorStyles.None;
             lblPlayer1.BackColor = Color.White;
-            lblPlayer1.Location = new Point(493, 29);
+            lblPlayer1.Dock = DockStyle.Fill;
+            lblPlayer1.Location = new Point(451, 0);
             lblPlayer1.Name = "lblPlayer1";
-            lblPlayer1.Size = new Size(134, 60);
+            lblPlayer1.Size = new Size(106, 118);
             lblPlayer1.TabIndex = 2;
-            lblPlayer1.Text = "Player 1:";
+            lblPlayer1.Text = "Player 1: ";
             lblPlayer1.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblPlayer2
             // 
-            lblPlayer2.Anchor = AnchorStyles.None;
             lblPlayer2.BackColor = Color.White;
-            lblPlayer2.Location = new Point(717, 29);
+            lblPlayer2.Dock = DockStyle.Fill;
+            lblPlayer2.Location = new Point(675, 0);
             lblPlayer2.Name = "lblPlayer2";
-            lblPlayer2.Size = new Size(134, 60);
+            lblPlayer2.Size = new Size(106, 118);
             lblPlayer2.TabIndex = 3;
-            lblPlayer2.Text = "Player 2:";
+            lblPlayer2.Text = "Player 2: ";
             lblPlayer2.TextAlign = ContentAlignment.MiddleLeft;
             // 
-            // Form2
+            // lblPlayer1Points
+            // 
+            lblPlayer1Points.AutoSize = true;
+            lblPlayer1Points.Dock = DockStyle.Fill;
+            lblPlayer1Points.Location = new Point(563, 0);
+            lblPlayer1Points.Name = "lblPlayer1Points";
+            lblPlayer1Points.Size = new Size(106, 118);
+            lblPlayer1Points.TabIndex = 4;
+            lblPlayer1Points.Text = "0";
+            lblPlayer1Points.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // lblPlayer2Points
+            // 
+            lblPlayer2Points.AutoSize = true;
+            lblPlayer2Points.Dock = DockStyle.Fill;
+            lblPlayer2Points.Location = new Point(787, 0);
+            lblPlayer2Points.Name = "lblPlayer2Points";
+            lblPlayer2Points.Size = new Size(106, 118);
+            lblPlayer2Points.TabIndex = 5;
+            lblPlayer2Points.Text = "0";
+            lblPlayer2Points.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // frmMathMadness
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(904, 666);
             Controls.Add(tblMain);
-            Name = "Form2";
+            Name = "frmMathMadness";
             Text = "Form2";
             tblMain.ResumeLayout(false);
             tblAnswers.ResumeLayout(false);
             tblQuestions.ResumeLayout(false);
             tblToolbar.ResumeLayout(false);
+            tblToolbar.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -458,5 +487,7 @@
         private Button btnStart;
         private Label lblPlayer1;
         private Label lblPlayer2;
+        private Label lblPlayer1Points;
+        private Label lblPlayer2Points;
     }
 }
