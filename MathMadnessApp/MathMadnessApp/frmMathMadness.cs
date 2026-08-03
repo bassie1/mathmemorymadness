@@ -18,10 +18,11 @@ namespace MathMadnessApp
         List<String> lstquestions;
         List<Button> lstanswerbuttons;
         List<string> lstanswers;
-        enum PlayerEnum { Player1, Player2}
+        enum PlayerEnum { Player1, Player2 }
         PlayerEnum currentplayer = PlayerEnum.Player1;
         bool Iscorrect = false;
-        int playerpoints = 0;
+        int player1points = 0;
+        int player2points = 0;
         public frmMathMadness()
         {
             InitializeComponent();
@@ -35,7 +36,6 @@ namespace MathMadnessApp
 
         }
 
-
         private void ButtonEventHandlers()
         {
             foreach (Button btn in lstquestionbuttons)
@@ -47,6 +47,7 @@ namespace MathMadnessApp
                 btn.Click += AnswerButton_Click;
             }
         }
+
         private void AssignQuestionValues()
         {
             Random rnd = new();
@@ -61,6 +62,7 @@ namespace MathMadnessApp
                 availableQuestions.RemoveAt(index);
             }
         }
+
         private void AssignAnswerValues()
         {
             Random rnd = new();
@@ -103,33 +105,14 @@ namespace MathMadnessApp
                 {
                     btn.Enabled = btn == clickedButton;
                 }
+                btnNewTurn.Enabled = true;
                 CheckIfCorrectMatch();
                 ChangeBackColor();
                 CalculatePlayerPoints();
+                CheckForWinner();
             }
         }
 
-        //private void CheckIfCorrectMatch(Button questionButton, Button answerButton)
-        //{
-        //    string question = questionButton.Tag as string;
-        //    string answer = answerButton.Tag as string;
-
-        //    int questionIndex = lstquestions.IndexOf(question);
-        //    int answerIndex = lstanswers.IndexOf(answer);
-        //    if (questionIndex == answerIndex)
-        //    {
-        //        questionButton.BackColor = Color.Green;
-        //        answerButton.BackColor = Color.Green;
-        //        Iscorrect = true;
-
-        //    }
-        //    else
-        //    {
-        //        questionButton.BackColor = Color.Red;
-        //        answerButton.BackColor = Color.Red;
-        //        Iscorrect = false;
-        //    }
-        //}
         private bool CheckIfCorrectMatch()
         {
             string question = selectedQuestionButton.Tag as string;
@@ -137,9 +120,8 @@ namespace MathMadnessApp
 
             int questionIndex = lstquestions.IndexOf(question);
             int answerIndex = lstanswers.IndexOf(answer);
-           return questionIndex == answerIndex;
+            return questionIndex == answerIndex;
         }
-
 
         private void ChangeBackColor()
         {
@@ -154,14 +136,46 @@ namespace MathMadnessApp
                 selectedAnswerButton.BackColor = Color.Red;
             }
         }
+
         private void CalculatePlayerPoints()
         {
-            if (CheckIfCorrectMatch() && lblPlayer1.BackColor == Color.Pink)
+            if (CheckIfCorrectMatch())
             {
-                playerpoints++;
-                lblPlayer1Points.Text = playerpoints.ToString();
+                if (lblPlayer1.BackColor == Color.Pink)
+                {
+                    player1points++;
+                    lblPlayer1Points.Text = player1points.ToString();
+                }
+                else if (lblPlayer2.BackColor == Color.Pink)
+                {
+                    player2points++;
+                    lblPlayer2Points.Text = player2points.ToString();
+                }
             }
         }
+        private void CheckForWinner()
+        {
+            if(lstquestionbuttons.All (btn => btn.BackColor == Color.Green) 
+                && lstanswerbuttons.All (btn => btn.BackColor == Color.Green))
+            {
+                btnNewTurn.Enabled = false;
+                int player1 = int.Parse(lblPlayer1Points.Text);
+                int player2 = int.Parse(lblPlayer2Points.Text);
+                if (player1 > player2)
+                {
+                    lblWinner.Text = lblWinner.Text + " Player 1!".ToString();
+                }
+                else if (player2 > player1)
+                {
+                    lblWinner.Text = lblWinner.Text + " Player 2!".ToString();
+                }
+                else
+                {
+                    lblWinner.Text = "Tie!".ToString();
+                }
+            }
+        }
+
         private void BtnStart_Click(object? sender, EventArgs e)
         {
             foreach (Button btn in lstquestionbuttons)
@@ -178,14 +192,18 @@ namespace MathMadnessApp
             }
             lblPlayer1Points.Text = "0";
             lblPlayer2Points.Text = "0";
+            lblWinner.Text = "Winner:";
             AssignQuestionValues();
             AssignAnswerValues();
             lblPlayer1.BackColor = Color.Pink;
+            lblPlayer2.BackColor = Color.White;
         }
+
         private void BtnNewTurn_Click(object? sender, EventArgs e)
         {
-            currentplayer = (currentplayer == PlayerEnum.Player1 ? PlayerEnum.Player2 : PlayerEnum.Player1);
-            
+            btnNewTurn.Enabled = false;
+            currentplayer = currentplayer == PlayerEnum.Player1 ? PlayerEnum.Player2 : PlayerEnum.Player1;
+
             if (currentplayer == PlayerEnum.Player1)
             {
                 lblPlayer1.BackColor = Color.Pink;
@@ -196,21 +214,29 @@ namespace MathMadnessApp
                 lblPlayer1.BackColor = Color.White;
                 lblPlayer2.BackColor = Color.Pink;
             }
+
             foreach (Button btn in lstquestionbuttons)
             {
                 btn.Enabled = true;
             }
+
             if (CheckIfCorrectMatch() == false)
             {
                 foreach (Button btn in lstquestionbuttons)
                 {
-                    btn.Text = "?";
-                    btn.BackColor = Color.White;
+                    if (btn.BackColor != Color.Green)
+                    {
+                        btn.Text = "?";
+                        btn.BackColor = Color.White;
+                    }
                 }
                 foreach (Button btn in lstanswerbuttons)
                 {
-                    btn.Text = "!";
-                    btn.BackColor = Color.White;
+                    if (btn.BackColor != Color.Green)
+                    {
+                        btn.Text = "!";
+                        btn.BackColor = Color.White;
+                    }
                 }
             }
         }
