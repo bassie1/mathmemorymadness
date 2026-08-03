@@ -1,14 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-
-namespace MathMadnessApp
+﻿namespace MathMadnessApp
 {
     public partial class frmMathMadness : Form
     {
@@ -176,7 +166,7 @@ namespace MathMadnessApp
             }
         }
 
-        private void BtnStart_Click(object? sender, EventArgs e)
+        private void StartSetup()
         {
             foreach (Button btn in lstquestionbuttons)
             {
@@ -199,7 +189,7 @@ namespace MathMadnessApp
             lblPlayer2.BackColor = Color.White;
         }
 
-        private void BtnNewTurn_Click(object? sender, EventArgs e)
+        private void NewTurn()
         {
             btnNewTurn.Enabled = false;
             currentplayer = currentplayer == PlayerEnum.Player1 ? PlayerEnum.Player2 : PlayerEnum.Player1;
@@ -239,6 +229,16 @@ namespace MathMadnessApp
                     }
                 }
             }
+        }
+
+        private void BtnStart_Click(object? sender, EventArgs e)
+        {
+            StartSetup();
+        }
+
+        private void BtnNewTurn_Click(object? sender, EventArgs e)
+        {
+            NewTurn();
         }
     }
 }
