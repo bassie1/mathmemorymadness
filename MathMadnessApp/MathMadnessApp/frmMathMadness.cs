@@ -5,7 +5,7 @@
         private Button selectedQuestionButton = null;
         private Button selectedAnswerButton = null;
         List<Button> lstquestionbuttons;
-        List<String> lstquestions;
+        List<string> lstquestions;
         List<Button> lstanswerbuttons;
         List<string> lstanswers;
         enum PlayerEnum { Player1, Player2 }
@@ -23,7 +23,6 @@
             btnStart.Click += BtnStart_Click;
             btnNewTurn.Click += BtnNewTurn_Click;
             ButtonEventHandlers();
-
         }
 
         private void ButtonEventHandlers()
@@ -70,7 +69,7 @@
 
         private void QuestionButton_Click(object sender, EventArgs e)
         {
-            selectedQuestionButton = sender as Button;
+            selectedQuestionButton = (Button)sender;
             if (sender is Button clickedButton && clickedButton.Tag != null)
             {
                 clickedButton.Text = clickedButton.Tag.ToString();
@@ -87,7 +86,7 @@
 
         private void AnswerButton_Click(object sender, EventArgs e)
         {
-            selectedAnswerButton = sender as Button;
+            selectedAnswerButton = (Button)sender;
             if (sender is Button clickedButton && clickedButton.Tag != null)
             {
                 clickedButton.Text = clickedButton.Tag.ToString();
@@ -143,10 +142,11 @@
                 }
             }
         }
+
         private void CheckForWinner()
         {
-            if(lstquestionbuttons.All (btn => btn.BackColor == Color.Green) 
-                && lstanswerbuttons.All (btn => btn.BackColor == Color.Green))
+            if (lstquestionbuttons.All(btn => btn.BackColor == Color.Green)
+                && lstanswerbuttons.All(btn => btn.BackColor == Color.Green))
             {
                 btnNewTurn.Enabled = false;
                 int player1 = int.Parse(lblPlayer1Points.Text);

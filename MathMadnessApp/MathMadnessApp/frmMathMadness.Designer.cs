@@ -360,13 +360,13 @@
             // 
             tblToolbar.ColumnCount = 7;
             tblMain.SetColumnSpan(tblToolbar, 2);
-            tblToolbar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 15.7366076F));
-            tblToolbar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 15.8482141F));
-            tblToolbar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 18.3035717F));
-            tblToolbar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 8.928572F));
-            tblToolbar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 16.2946434F));
-            tblToolbar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 8.370536F));
-            tblToolbar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 16.5178566F));
+            tblToolbar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 13.9631624F));
+            tblToolbar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14.0621891F));
+            tblToolbar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 21.6517849F));
+            tblToolbar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 11.9419641F));
+            tblToolbar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 10.2678576F));
+            tblToolbar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 12.1651783F));
+            tblToolbar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 16.6294651F));
             tblToolbar.Controls.Add(lblPlayer1, 3, 0);
             tblToolbar.Controls.Add(lblPlayer2, 5, 0);
             tblToolbar.Controls.Add(lblPlayer1Points, 4, 0);
@@ -387,9 +387,10 @@
             lblPlayer1.BackColor = Color.White;
             lblPlayer1.BorderStyle = BorderStyle.FixedSingle;
             lblPlayer1.Dock = DockStyle.Fill;
-            lblPlayer1.Location = new Point(450, 0);
+            lblPlayer1.Font = new Font("Kristen ITC", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            lblPlayer1.Location = new Point(444, 0);
             lblPlayer1.Name = "lblPlayer1";
-            lblPlayer1.Size = new Size(74, 118);
+            lblPlayer1.Size = new Size(100, 118);
             lblPlayer1.TabIndex = 2;
             lblPlayer1.Text = "Player 1: ";
             lblPlayer1.TextAlign = ContentAlignment.MiddleLeft;
@@ -399,9 +400,10 @@
             lblPlayer2.BackColor = Color.White;
             lblPlayer2.BorderStyle = BorderStyle.FixedSingle;
             lblPlayer2.Dock = DockStyle.Fill;
-            lblPlayer2.Location = new Point(676, 0);
+            lblPlayer2.Font = new Font("Kristen ITC", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            lblPlayer2.Location = new Point(641, 0);
             lblPlayer2.Name = "lblPlayer2";
-            lblPlayer2.Size = new Size(69, 118);
+            lblPlayer2.Size = new Size(102, 118);
             lblPlayer2.TabIndex = 3;
             lblPlayer2.Text = "Player 2: ";
             lblPlayer2.TextAlign = ContentAlignment.MiddleLeft;
@@ -410,9 +412,10 @@
             // 
             lblPlayer1Points.AutoSize = true;
             lblPlayer1Points.Dock = DockStyle.Fill;
-            lblPlayer1Points.Location = new Point(530, 0);
+            lblPlayer1Points.Font = new Font("Kristen ITC", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            lblPlayer1Points.Location = new Point(550, 0);
             lblPlayer1Points.Name = "lblPlayer1Points";
-            lblPlayer1Points.Size = new Size(140, 118);
+            lblPlayer1Points.Size = new Size(85, 118);
             lblPlayer1Points.TabIndex = 4;
             lblPlayer1Points.Text = "0";
             lblPlayer1Points.TextAlign = ContentAlignment.MiddleLeft;
@@ -421,9 +424,10 @@
             // 
             lblPlayer2Points.AutoSize = true;
             lblPlayer2Points.Dock = DockStyle.Fill;
-            lblPlayer2Points.Location = new Point(751, 0);
+            lblPlayer2Points.Font = new Font("Kristen ITC", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            lblPlayer2Points.Location = new Point(749, 0);
             lblPlayer2Points.Name = "lblPlayer2Points";
-            lblPlayer2Points.Size = new Size(142, 118);
+            lblPlayer2Points.Size = new Size(144, 118);
             lblPlayer2Points.TabIndex = 5;
             lblPlayer2Points.Text = "0";
             lblPlayer2Points.TextAlign = ContentAlignment.MiddleLeft;
@@ -432,9 +436,10 @@
             // 
             btnNewTurn.Anchor = AnchorStyles.Bottom;
             btnNewTurn.Enabled = false;
-            btnNewTurn.Location = new Point(144, 46);
+            btnNewTurn.Font = new Font("Kristen ITC", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            btnNewTurn.Location = new Point(127, 46);
             btnNewTurn.Name = "btnNewTurn";
-            btnNewTurn.Size = new Size(136, 69);
+            btnNewTurn.Size = new Size(119, 69);
             btnNewTurn.TabIndex = 1;
             btnNewTurn.Text = "New Turn";
             btnNewTurn.UseVisualStyleBackColor = true;
@@ -442,21 +447,23 @@
             // btnStart
             // 
             btnStart.Anchor = AnchorStyles.Bottom;
+            btnStart.Font = new Font("Kristen ITC", 12F, FontStyle.Regular, GraphicsUnit.Point);
             btnStart.Location = new Point(3, 46);
             btnStart.Name = "btnStart";
-            btnStart.Size = new Size(135, 69);
+            btnStart.Size = new Size(118, 69);
             btnStart.TabIndex = 0;
             btnStart.Text = "Start";
             btnStart.UseVisualStyleBackColor = true;
             // 
             // lblWinner
             // 
-            lblWinner.Anchor = AnchorStyles.Bottom;
+            lblWinner.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             lblWinner.BackColor = Color.White;
             lblWinner.BorderStyle = BorderStyle.FixedSingle;
-            lblWinner.Location = new Point(286, 49);
+            lblWinner.Font = new Font("Kristen ITC", 12F, FontStyle.Regular, GraphicsUnit.Point);
+            lblWinner.Location = new Point(252, 49);
             lblWinner.Name = "lblWinner";
-            lblWinner.Size = new Size(158, 69);
+            lblWinner.Size = new Size(186, 69);
             lblWinner.TabIndex = 6;
             lblWinner.Text = "Winner:";
             lblWinner.TextAlign = ContentAlignment.MiddleLeft;
@@ -468,7 +475,7 @@
             ClientSize = new Size(904, 666);
             Controls.Add(tblMain);
             Name = "frmMathMadness";
-            Text = "Form2";
+            Text = "Math Madness";
             tblMain.ResumeLayout(false);
             tblAnswers.ResumeLayout(false);
             tblQuestions.ResumeLayout(false);
