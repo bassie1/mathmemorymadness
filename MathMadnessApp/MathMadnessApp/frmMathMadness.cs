@@ -76,7 +76,7 @@
                 clickedButton.Text = clickedButton.Tag.ToString();
                 foreach (Button btn in lstquestionbuttons)
                 {
-                    btn.Enabled = btn == clickedButton;
+                    btn.Enabled = false;
                 }
                 foreach (Button btn in lstanswerbuttons)
                 {
@@ -93,7 +93,7 @@
                 clickedButton.Text = clickedButton.Tag.ToString();
                 foreach (Button btn in lstanswerbuttons)
                 {
-                    btn.Enabled = btn == clickedButton;
+                    btn.Enabled = false;
                 }
                 btnNewTurn.Enabled = true;
                 CheckIfCorrectMatch();
@@ -132,12 +132,12 @@
             if (CheckIfCorrectMatch())
             {
         //AS It would be better to have logic which player it is by using the player enum
-                if (lblPlayer1.BackColor == Color.Pink)
+                if (currentplayer == PlayerEnum.Player1)
                 {
                     player1points++;
                     lblPlayer1Points.Text = player1points.ToString();
                 }
-                else if (lblPlayer2.BackColor == Color.Pink)
+                else if (currentplayer == PlayerEnum.Player2)
                 {
                     player2points++;
                     lblPlayer2Points.Text = player2points.ToString();
@@ -152,13 +152,11 @@
             {
                 btnNewTurn.Enabled = false;
                 //AS You already instantiated an int for the players points, use it here instead of parsing the value from the label
-                int player1 = int.Parse(lblPlayer1Points.Text);
-                int player2 = int.Parse(lblPlayer2Points.Text);
-                if (player1 > player2)
+                if (player1points > player2points)
                 {
                     lblWinner.Text = lblWinner.Text + " Player 1!".ToString();
                 }
-                else if (player2 > player1)
+                else if (player2points > player1points)
                 {
                     lblWinner.Text = lblWinner.Text + " Player 2!".ToString();
                 }
@@ -185,10 +183,13 @@
             }
             lblPlayer1Points.Text = "0";
             lblPlayer2Points.Text = "0";
+            player1points = 0;
+            player2points = 0;
             lblWinner.Text = "Winner:";
             AssignQuestionValues();
             AssignAnswerValues();
             lblPlayer1.BackColor = Color.Pink;
+            currentplayer = PlayerEnum.Player1;
             lblPlayer2.BackColor = Color.White;
         }
 
@@ -208,19 +209,13 @@
                 lblPlayer2.BackColor = Color.Pink;
             }
 
-            foreach (Button btn in lstquestionbuttons)
-            {
-                btn.Enabled = true;
-            }
-
-            if (CheckIfCorrectMatch() == false)
-            {
                 foreach (Button btn in lstquestionbuttons)
                 {
                     if (btn.BackColor != Color.Green)
                     {
                         btn.Text = "?";
                         btn.BackColor = Color.White;
+                        btn.Enabled = true;
                     }
                 }
                 foreach (Button btn in lstanswerbuttons)
@@ -231,7 +226,6 @@
                         btn.BackColor = Color.White;
                     }
                 }
-            }
         }
 
         private void BtnStart_Click(object? sender, EventArgs e)
