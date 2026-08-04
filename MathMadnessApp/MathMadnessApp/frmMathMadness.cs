@@ -10,6 +10,7 @@
         List<string> lstanswers;
         enum PlayerEnum { Player1, Player2 }
         PlayerEnum currentplayer = PlayerEnum.Player1;
+        //AS This isn't used, remove it
         bool Iscorrect = false;
         int player1points = 0;
         int player2points = 0;
@@ -130,6 +131,7 @@
         {
             if (CheckIfCorrectMatch())
             {
+        //AS It would be better to have logic which player it is by using the player enum
                 if (lblPlayer1.BackColor == Color.Pink)
                 {
                     player1points++;
@@ -149,6 +151,7 @@
                 && lstanswerbuttons.All(btn => btn.BackColor == Color.Green))
             {
                 btnNewTurn.Enabled = false;
+                //AS You already instantiated an int for the players points, use it here instead of parsing the value from the label
                 int player1 = int.Parse(lblPlayer1Points.Text);
                 int player2 = int.Parse(lblPlayer2Points.Text);
                 if (player1 > player2)
