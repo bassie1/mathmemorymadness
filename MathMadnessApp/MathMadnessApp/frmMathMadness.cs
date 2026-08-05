@@ -131,7 +131,6 @@
         {
             if (CheckIfCorrectMatch())
             {
-        //AS It would be better to have logic which player it is by using the player enum
                 if (currentplayer == PlayerEnum.Player1)
                 {
                     player1points++;
@@ -151,7 +150,6 @@
                 && lstanswerbuttons.All(btn => btn.BackColor == Color.Green))
             {
                 btnNewTurn.Enabled = false;
-                //AS You already instantiated an int for the players points, use it here instead of parsing the value from the label
                 if (player1points > player2points)
                 {
                     lblWinner.Text = lblWinner.Text + " Player 1!".ToString();
